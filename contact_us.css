@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(90deg, #2f33ff, #9a42ff); /* التدرج اللوني الأساسي (أزرق وبنفسجي) المستخدم في الأزرار والنصوص المميزة */
+    --bg-black: #000000; /* لون خلفية الموقع الأساسي (اللون الأسود) */
+    --text-white: #ffffff; /* لون النص الأبيض النقي للعناوين والفقرات الرئيسية */
+    --text-muted: #a0a0c0; /* لون نص رمادي خفيف يستخدم للوصف أو النصوص الأقل أهمية */
+    --accent-glow: rgba(154, 66, 255, 0.4); /* لون التوهج الأرجواني الشفاف الذي يظهر عند تمرير الماوس فوق العناصر */
+}
+
+body {
+    background-color: var(--bg-black); /* تعيين لون الخلفية باستخدام المتغير المعرف مسبقاً (اللون الأسود) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-white); /* تعيين لون النص الأساسي للأبيض باستخدام المتغير */
+    overflow-x: hidden; /* منع التمرير الأفقي لضمان ثبات تصميم الصفحة على مختلف الشاشات */
+    position: relative;
+}
+
+body::before {
+    content: ''; /* تفعيل العنصر الوهمي (ضروري لظهور العناصر التي يتم إنشاؤها عبر CSS) */
+    position: fixed; /* تثبيت العنصر في مكانه بالنسبة للشاشة حتى عند التمرير */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: /* إنشاء خلفية مكونة من تدرجات لونية دائرية شفافة تعطي مظهراً عصرياً ومستقبلياً */
+        radial-gradient(circle at 20% 30%, rgba(47, 51, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(154, 66, 255, 0.15) 0%, transparent 40%);
+    animation: bgMove 15s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes bgMove {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+    100% {
+        transform: scale(1.2) translate(20px, 20px);
+    }
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* ترتيب الطبقات (تأكد من بقاء هذا العنصر، مثل الهيدر، فوق بقية العناصر الأخرى في الموقع) */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    animation: float 3s ease-in-out infinite, pulse-glow 2s ease-in-out infinite alternate;
+}
+
+.logo-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: var(--primary-gradient); /* تطبيق التدرج اللوني الملون كخلفية للنص */
+    -webkit-background-clip: text; /* قص الخلفية لتظهر فقط داخل حدود حروف النص */
+    -webkit-text-fill-color: transparent; /* جعل لون النص الأصلي شفافاً ليظهر التدرج اللوني من خلفه */
+    letter-spacing: -1px; /* تقليل المسافة بين الحروف لجعل النص يبدو أكثر انضغاطاً وعصرية */
+}
+
+.head-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+}
+
+.nav-btn:hover {
+    background: rgba(154, 66, 255, 0.1);
+    border-color: #9a42ff;
+    transform: translateY(-2px);
+}
+
+.login-btn {
+    padding: 10px 25px;
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    box-shadow: 0 4px 15px rgba(47, 51, 255, 0.3);
+}
+
+.login-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(154, 66, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+@media (max-width: 1024px) {
+    .main-text {
+        font-size: 4rem;
+        margin-top: 60px;
+    }
+    .main-text-p {
+        max-width: 90%;
+        font-size: 1.1rem;
+    }
+    .contact-grid {
+        padding: 0 20px;
+    }
+    .main-header {
+        padding: 15px 30px;
+    }
+}
+
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2000;
+}
+
+.menu-btn span {
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-white);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.menu-btn.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px); /* تدوير الخط الأول بزاوية 45 درجة وتحريكه ليشكّل الضلع الأول من علامة X */
+}
+
+.menu-btn.open span:nth-child(2) {
+    opacity: 0; /* إخفاء الخط الأوسط تماماً عند فتح القائمة */
+}
+
+.menu-btn.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -8px); /* تدوير الخط الثالث بزاوية -45 درجة وتحريكه ليشكّل الضلع الثاني من علامة X */
+}
+
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    z-index: 1500;
+    padding: 100px 30px;
+    transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav.active {
+    right: 0;
+}
+
+.mobile-nav-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.mobile-link {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.mobile-link:hover {
+    color: #9a42ff;
+}
+
+.mobile-login-btn {
+    padding: 12px;
+    background: var(--primary-gradient);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 50px;
+    font-weight: 700;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(47, 51, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 15px 25px;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+    .head-buttons {
+        display: none;
+    }
+    .menu-btn {
+        display: flex;
+    }
+    .logo-container {
+        gap: 10px;
+    }
+    .logo-name {
+        font-size: 1.4rem;
+    }
+    .app-logo {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-text {
+        font-size: 2.2rem;
+    }
+    .logo-name {
+        font-size: 1.4rem;
+    }
+}
+
+.contact-header {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.c-card {
+    background: linear-gradient(145deg, rgba(15, 15, 25, 0.9), rgba(5, 5, 10, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 450px;
+    padding: 50px 30px;
+    border-radius: 25px;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin: 40px auto;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.c-card:hover {
+    transform: translateY(-8px);
+    border-color: #9a42ff;
+    box-shadow: 0 15px 40px rgba(154, 66, 255, 0.2);
+}
+
+.c-icon-wrapper {
+    width: 100px;
+    height: 100px;
+    background: var(--primary-gradient);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 30px auto;
+    box-shadow: 0 8px 20px rgba(47, 51, 255, 0.3);
+    transition: 0.5s;
+}
+
+.c-card:hover .c-icon-wrapper {
+    transform: rotateY(180deg) scale(1.05);
+}
+
+.c-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+}
+
+.c-card h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.c-link {
+    color: #9a42ff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 25px;
+    transition: color 0.3s ease;
+}
+
+.c-link:hover {
+    color: #2f33ff;
+}
+
+.c-card p {
+    color: #a0a0c0;
+    font-size: 14px;
+    font-style: italic;
+}
+
+@media (max-width: 500px) {
+    .c-card {
+        width: 90%;
+    }
+}

@@ -1,0 +1,106 @@
+body {
+    margin: 0;
+    background: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #111111;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.app-logo {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-name {
+    font-size: 18px;
+    color: white;
+}
+
+.nav-btn {
+    padding: 8px 15px;
+    background: #1e90ff;
+    border: none;
+    color: white;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: #0f0f0f;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 85%;
+}
+
+/* FLEX LAYOUT (text + image) */
+.flex-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* TEXT */
+.text-box {
+    width: 60%;
+}
+
+.main-title,
+.section-title {
+    color: #1e90ff;
+}
+
+.sub-title {
+    color: #66b3ff;
+    margin-top: 10px;
+}
+
+.text {
+    color: #dddddd;
+}
+
+.list {
+    margin-left: 20px;
+    color: #cccccc;
+}
+
+/* IMAGE */
+.img {
+    width: 220px;
+    height: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .flex-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .text-box {
+        width: 100%;
+    }
+
+    .img {
+        width: 180px;
+    }
+}
